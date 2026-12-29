@@ -5,7 +5,7 @@ const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.fromE
 const txt=v=>JSON.stringify(canon(v));
 /* junta dois conjuntos sem perder registros; exclusões vencem versões mais antigas */
 window.juntar=(a,b)=>{a=arrumar(a);b=arrumar(b);const o=vazio(),del={...b.del};for(const[k,v]of Object.entries(a.del))del[k]=Math.max(v,del[k]||0);
- for(const l of ['sess','jogos','testes','diario','minhas','palavras']){const m=new Map(b[l].map(x=>[x.id,x]));for(const x of a[l]){const y=m.get(x.id);if(!y||x.t>=y.t)m.set(x.id,x)}o[l]=[...m.values()].filter(x=>!(del[x.id]>=x.t)).sort((x,y)=>x.t-y.t||(x.id<y.id?-1:1))}
+ for(const l of ['sess','jogos','testes','diario','minhas','palavras','roteiros','apres']){const m=new Map(b[l].map(x=>[x.id,x]));for(const x of a[l]){const y=m.get(x.id);if(!y||x.t>=y.t)m.set(x.id,x)}o[l]=[...m.values()].filter(x=>!(del[x.id]>=x.t)).sort((x,y)=>x.t-y.t||(x.id<y.id?-1:1))}
  o.sess=o.sess.slice(-600);o.jogos=o.jogos.slice(-600);
  o.fav={...b.fav};for(const[k,v]of Object.entries(a.fav))if(!o.fav[k]||v.t>=o.fav[k].t)o.fav[k]=v;
  o.feitas={...b.feitas};for(const[k,v]of Object.entries(a.feitas))o.feitas[k]=Math.max(v,o.feitas[k]||0);for(const k of Object.keys(o.feitas))if(del['f:'+k]>=o.feitas[k])delete o.feitas[k];

@@ -1,4 +1,4 @@
-const C='tribuna-v1',LOCAL=['./','index.html','estilo.css','conteudo.js','app.js','treino.js','nuvem.js','montserrat.woff2','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='tribuna-v2',LOCAL=['./','index.html','estilo.css','conteudo.js','app.js','treino.js','video.js','nuvem.js','montserrat.woff2','manifest.webmanifest','icon-192.png','icon-512.png'];
 const LIBS=['app','auth','firestore'].map(m=>`https://www.gstatic.com/firebasejs/13.5.1/firebase-${m}-compat.js`);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(async c=>{await c.addAll(LOCAL);await Promise.allSettled(LIBS.map(u=>c.add(u)))}));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tribuna-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));

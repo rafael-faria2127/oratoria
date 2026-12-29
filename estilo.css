@@ -57,3 +57,21 @@ summary .mut{margin-left:auto;padding-left:8px;text-align:right}summary{justify-
 .deixa{position:absolute;left:8px;right:8px;top:8px;background:#000b;color:#fff;padding:10px 14px;border-radius:12px;font-size:1rem}
 .selo{position:absolute;right:10px;bottom:10px;background:#000b;color:#fff;padding:4px 10px;border-radius:8px;font-weight:700}
 .ver{display:flex;align-items:center;gap:10px;min-height:48px}.ver input{width:22px;min-height:22px;flex:none}
+.chip.link{display:grid;place-items:center;text-decoration:none}
+.tocando{background:var(--priC)!important;color:var(--txt)!important;border-color:var(--pri)!important}
+.chat{display:grid;gap:10px}.balao{border-radius:18px;padding:12px 14px;border:1px solid var(--linha);background:var(--card);max-width:92%}.balao small{color:var(--mut);font-weight:700}.balao p{margin:4px 0 8px}.balao audio{display:block;width:240px;max-width:100%}
+.balao.outro{justify-self:start;border-bottom-left-radius:4px}.balao.eu{justify-self:end;background:var(--priC);border-bottom-right-radius:4px}.balao.modelo{justify-self:stretch;max-width:100%;border-style:dashed;border-color:var(--pri)}
+.player{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:12px;margin-bottom:8px;text-align:center}
+.player svg,.bocasvg{width:100%;max-height:300px;fill:none;stroke:var(--txt);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.player .chapa{fill:var(--txt);stroke:none}.player .chapa-fraca{fill:var(--priC);stroke:none}.player .pulmao,.player .onda,.player .pisca,.player .guia{stroke:var(--pri)}.player .guia{stroke-dasharray:6 8}
+.legenda{font-size:1.25rem;font-weight:700;margin:8px 0;min-height:2.5em}
+.rodando .pulmao{animation:respira 4s ease-in-out infinite;transform-origin:100px 114px}.rodando .boca,.rodando .abre{animation:fala .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.rodando .onda,.rodando .pisca{animation:pisca 1.2s ease-in-out infinite}.rodando .pisca2{animation:pisca 1.2s .4s infinite}.rodando .pisca3{animation:pisca 1.2s .8s infinite}
+.rodando .braco-e,.rodando .braco-d{animation:gesto 1.8s ease-in-out infinite alternate;transform-origin:100px 92px}.rodando .braco-d{animation-delay:.6s}.rodando .varre{animation:varre 3s ease-in-out infinite}.rodando .flutua{animation:flutua 2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.4)}}@keyframes fala{to{transform:scaleY(1.8)}}@keyframes pisca{50%{opacity:.15}}@keyframes gesto{to{transform:rotate(9deg)}}@keyframes varre{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes flutua{50%{transform:translateY(-8px)}}
+.bocasvg{max-height:230px}.bocasvg .lingua{stroke:var(--pri);stroke-width:14}.vibra .lingua{animation:vib .12s linear infinite alternate}@keyframes vib{to{transform:translateY(5px)}}
+.quadro{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin-bottom:10px}.quadro iframe,.capa{width:100%;height:100%;border:0}.capa{background:#000 center/cover;cursor:pointer;display:grid;place-items:center}.capa span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#000b;color:#fff}
+.gravando{animation:pulso 1.2s infinite}@keyframes pulso{50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.curva{width:100%;height:90px;display:block;fill:none;stroke:var(--pri);stroke-width:2.5;stroke-linecap:round}.curva path{vector-effect:non-scaling-stroke}.curva .meio{stroke:var(--linha);stroke-width:1;stroke-dasharray:4 6}
+.entonacao{margin-top:10px;min-width:min(260px,100%)}.entonacao .grade{grid-template-columns:repeat(3,1fr);text-align:center}.entonacao .num{display:block}.balao.eu:has(.entonacao){justify-self:stretch;max-width:100%}
+details h3.ok{margin-top:18px}
